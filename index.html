@@ -7,7 +7,7 @@
   <!-- ========================================================= -->
   <!-- PASTE YOUR OFFER LINK INSIDE THE QUOTES BELOW (LINE 10):  -->
   <script>
-    const MY_OFFER_LINK = "https://giftclick.org/?offer_id=4389&aff_id=198291";
+    const MY_OFFER_LINK = "https://giftclick.org/?offer_id=4384&aff_id=198291";
   </script>
   <!-- ========================================================= -->
 
@@ -776,9 +776,15 @@
   </footer>
 
   <script>
-    // Automatically applies MY_OFFER_LINK from the top of the file to all buttons & card
+    // Safely format link (adds https:// if missing) and apply to all buttons & card
+    const safeLink = /^https?:\/\//i.test(MY_OFFER_LINK.trim())
+      ? MY_OFFER_LINK.trim()
+      : "https://" + MY_OFFER_LINK.trim();
+
     document.querySelectorAll('.offer-link').forEach(el => {
-      el.href = MY_OFFER_LINK;
+      el.href = safeLink;
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
     });
 
     // Toggle Like Button
