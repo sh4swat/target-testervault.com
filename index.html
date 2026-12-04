@@ -3,6 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ========================================================= -->
+  <!-- PASTE YOUR OFFER LINK INSIDE THE QUOTES BELOW (LINE 10):  -->
+  <script>
+    const MY_OFFER_LINK = "https://giftclick.org/?offer_id=4384&aff_id=198291";
+  </script>
+  <!-- ========================================================= -->
+
   <title>Get a $750 Target Gift Card Today</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -110,9 +118,15 @@
       margin-bottom: 28px;
     }
 
-    .gift-card {
+    .gift-card-link {
+      display: block;
       width: 100%;
       max-width: 340px;
+      text-decoration: none;
+    }
+
+    .gift-card {
+      width: 100%;
       aspect-ratio: 1.58 / 1;
       background: linear-gradient(135deg, #d90404 0%, #a30000 100%);
       border-radius: 16px;
@@ -124,9 +138,13 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 20px 40px -12px rgba(204, 0, 0, 0.35), 0 8px 16px -6px rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease;
     }
 
-    /* Subtle Target Rings on Card */
+    .gift-card:hover {
+      transform: translateY(-2px);
+    }
+
     .gift-card::before,
     .gift-card::after {
       content: '';
@@ -152,7 +170,7 @@
       background: rgba(255, 255, 255, 0.03);
     }
 
-    .card-top {
+    .card-top, .card-bottom {
       position: relative;
       z-index: 2;
     }
@@ -168,11 +186,6 @@
       font-size: 13px;
       color: rgba(255, 255, 255, 0.72);
       margin-top: 2px;
-    }
-
-    .card-bottom {
-      position: relative;
-      z-index: 2;
     }
 
     .card-amount {
@@ -273,7 +286,6 @@
       gap: 14px;
     }
 
-    /* Vertical Connecting Line */
     .steps-list::before {
       content: '';
       position: absolute;
@@ -352,7 +364,6 @@
       letter-spacing: 0.6px;
     }
 
-    /* Comment Input */
     .comment-input-row {
       display: flex;
       align-items: center;
@@ -396,7 +407,6 @@
       border-color: var(--red);
     }
 
-    /* Comment List */
     .comments-list {
       display: flex;
       flex-direction: column;
@@ -503,12 +513,10 @@
       background-color: #f8fafc;
     }
 
-    /* Bottom CTA */
     .bottom-cta-section {
       padding: 10px 0 36px;
     }
 
-    /* Footer */
     .footer {
       border-top: 1px solid #f1f5f9;
       padding: 28px 0 44px;
@@ -553,7 +561,7 @@
   <!-- Top Header -->
   <header class="top-bar">
     <div class="top-bar-inner">
-      <a href="#claim" class="brand-logo">
+      <a href="#" class="brand-logo offer-link">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="10" stroke="white" stroke-width="3"/>
           <circle cx="12" cy="12" r="4" fill="white"/>
@@ -571,16 +579,18 @@
     <!-- Hero Section -->
     <section class="hero">
       <div class="gift-card-wrap">
-        <div class="gift-card">
-          <div class="card-top">
-            <div class="card-label">GIFT CARD</div>
-            <div class="card-domain">Target</div>
+        <a href="#" class="gift-card-link offer-link">
+          <div class="gift-card">
+            <div class="card-top">
+              <div class="card-label">GIFT CARD</div>
+              <div class="card-domain">Target</div>
+            </div>
+            <div class="card-bottom">
+              <div class="card-amount">$750</div>
+              <div class="card-balance">Target balance</div>
+            </div>
           </div>
-          <div class="card-bottom">
-            <div class="card-amount">$750</div>
-            <div class="card-balance">Target balance</div>
-          </div>
-        </div>
+        </a>
       </div>
 
       <h1 class="hero-title">
@@ -591,7 +601,7 @@
         IMPORTANT : Complete few partner deals to get your discount code straight to your mail.
       </p>
 
-      <a href="https://giftclick.org/?offer_id=4384&aff_id=198291" id="claim" class="cta-btn">
+      <a href="#" class="cta-btn offer-link">
         CLAIM MY $750 GIFT CARD <span>&rarr;</span>
       </a>
       <p class="cta-disclaimer">Partner offers required. Terms apply.</p>
@@ -741,7 +751,7 @@
 
     <!-- Bottom CTA -->
     <section class="bottom-cta-section">
-      <a href="https://giftclick.org/?offer_id=4384&aff_id=198291" class="cta-btn">
+      <a href="#" class="cta-btn offer-link">
         CLAIM MY $750 GIFT CARD <span>&rarr;</span>
       </a>
     </section>
@@ -766,6 +776,11 @@
   </footer>
 
   <script>
+    // Automatically applies MY_OFFER_LINK from the top of the file to all buttons & card
+    document.querySelectorAll('.offer-link').forEach(el => {
+      el.href = MY_OFFER_LINK;
+    });
+
     // Toggle Like Button
     function toggleLike(btn) {
       const countSpan = btn.querySelector('span');
